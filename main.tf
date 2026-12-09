@@ -30,5 +30,14 @@ resource "aws_opensearch_application" "opensearch_applications" {
       iam_role_for_identity_center_application_arn = iam_identity_center_options.value.iam_role_for_identity_center_application_arn
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

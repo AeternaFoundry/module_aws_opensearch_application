@@ -17,6 +17,10 @@ Optional:
         - enabled (optional)
         - iam_identity_center_instance_arn (optional)
         - iam_role_for_identity_center_application_arn (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -37,6 +41,11 @@ EOT
       iam_identity_center_instance_arn             = optional(string)
       iam_role_for_identity_center_application_arn = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
